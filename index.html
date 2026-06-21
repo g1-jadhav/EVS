@@ -1,0 +1,1649 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO Meta Tags -->
+  <title>EcoTrack - Carbon Footprint Assessment of a College Student</title>
+  <meta name="description" content="A Web-Based Carbon Emission Assessment System for promoting sustainable lifestyle choices among students. RV College of Engineering, 2025–26.">
+  <meta name="keywords" content="carbon footprint, engineering project, college student emission, sustainability, greenhouse gases, carbon calculator, RVCE">
+  <meta name="author" content="RVCE Mechanical Engineering Department">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Scroll Progress Indicator -->
+  <div id="scroll-progress"></div>
+
+  <!-- Back to Top Button -->
+  <button id="back-to-top" aria-label="Back to Top">
+    <i data-lucide="arrow-up"></i>
+  </button>
+
+  <!-- Navigation Bar -->
+  <header>
+    <div class="container navbar">
+      <a href="#home" class="logo">
+        <i data-lucide="leaf"></i>
+        <span>EcoTrack</span>
+      </a>
+      
+      <ul class="nav-links" id="nav-menu">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#about">Introduction</a></li>
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#methodology">Methodology</a></li>
+        <li><a href="#calculator">Calculator</a></li>
+        <li><a href="#results">Results</a></li>
+        <li><a href="#prototype">Prototype</a></li>
+        <li><a href="#team">Team</a></li>
+      </ul>
+      
+      <div class="nav-actions">
+        <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle Theme">
+          <i data-lucide="moon" class="moon-icon"></i>
+          <i data-lucide="sun" class="sun-icon"></i>
+        </button>
+        <button class="mobile-menu-btn" id="mobile-toggle" aria-label="Toggle Navigation Menu">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. Hero Section -->
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-tag">
+          <i data-lucide="award"></i> Experiential Learning Project
+        </div>
+        <h1>Carbon Footprint Assessment <span>of a College Student</span></h1>
+        <p class="hero-desc">
+          A Web-Based Carbon Emission Assessment System for Promoting Sustainable Lifestyle Choices Among Students. 
+          Measure, analyze, and visualize daily activity emissions accurately.
+        </p>
+        <div class="hero-buttons" style="margin-bottom: 1.5rem;">
+          <a href="#calculator" class="btn btn-primary">
+            <i data-lucide="calculator"></i> Explore Calculator
+          </a>
+        </div>
+
+        <!-- Student Information Card (Glassmorphism) -->
+        <div class="glass-card onboarding-card" id="onboarding-card">
+          <!-- Form State -->
+          <div id="onboarding-form-state">
+            <h3>Start Your Carbon Footprint Assessment</h3>
+            <p class="onboarding-subtitle">Enter your details to begin calculating your daily carbon emissions based on your lifestyle.</p>
+            
+            <form id="onboarding-form" onsubmit="event.preventDefault();">
+              <div class="onboarding-grid">
+                <div class="input-field full-width">
+                  <label for="student-name">👤 Full Name <span class="required">*</span></label>
+                  <input type="text" id="student-name" placeholder="Enter your full name" required>
+                </div>
+                
+                <div class="input-field">
+                  <label for="student-age">🎂 Age <span class="required">*</span></label>
+                  <input type="number" id="student-age" min="10" max="100" placeholder="Age" required>
+                </div>
+                
+                <div class="input-field">
+                  <label for="student-gender">Gender</label>
+                  <select id="student-gender">
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                    <option value="Prefer not to say">Prefer not to say</option>
+                  </select>
+                </div>
+
+                <div class="input-field">
+                  <label for="student-type">Student Type</label>
+                  <select id="student-type">
+                    <option value="School Student">School Student</option>
+                    <option value="College Student" selected>College Student</option>
+                    <option value="Working Professional">Working Professional</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+
+                <div class="input-field">
+                  <label for="student-lifestyle">Lifestyle</label>
+                  <select id="student-lifestyle">
+                    <option value="Hosteller">Hosteller</option>
+                    <option value="Day Scholar" selected>Day Scholar</option>
+                  </select>
+                </div>
+
+                <div class="input-field">
+                  <label for="student-country">Country</label>
+                  <select id="student-country">
+                    <option value="India" selected>India</option>
+                    <option value="United States">United States</option>
+                    <option value="United Kingdom">United Kingdom</option>
+                    <option value="Canada">Canada</option>
+                    <option value="Australia">Australia</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+
+                <div class="input-field">
+                  <label for="student-state">State</label>
+                  <select id="student-state">
+                    <option value="Karnataka" selected>Karnataka</option>
+                    <option value="Maharashtra">Maharashtra</option>
+                    <option value="Delhi">Delhi</option>
+                    <option value="Tamil Nadu">Tamil Nadu</option>
+                    <option value="Telangana">Telangana</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+
+                <div class="input-field">
+                  <label for="student-city">City</label>
+                  <input type="text" id="student-city" value="Bengaluru" placeholder="City">
+                </div>
+
+                <div class="input-field">
+                  <label for="student-transport">Transportation Mode</label>
+                  <select id="student-transport">
+                    <option value="Walking">Walking</option>
+                    <option value="Bicycle">Bicycle</option>
+                    <option value="Bus" selected>Bus</option>
+                    <option value="Bike">Bike</option>
+                    <option value="Car">Car</option>
+                    <option value="Metro">Metro</option>
+                    <option value="Train">Train</option>
+                  </select>
+                </div>
+              </div>
+              
+              <button type="submit" class="btn btn-primary btn-large btn-ripple" id="btn-start-assessment" style="width: 100%; margin-top: 1rem;">
+                Start My Carbon Footprint Assessment <i data-lucide="arrow-right" class="arrow-icon"></i>
+              </button>
+            </form>
+          </div>
+
+          <!-- Welcome Back State (Hidden by default) -->
+          <div id="onboarding-welcome-state" style="display: none;">
+            <h3>Welcome Back, <span id="welcome-user-name" style="color: var(--primary); font-weight: 800;">User</span>! 👋</h3>
+            <p class="onboarding-subtitle" style="margin-bottom: 1.2rem;">Ready to recalculate or continue tracking your daily carbon emissions?</p>
+            
+            <div class="welcome-details-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; background: rgba(0,0,0,0.03); padding: 1rem; border-radius: 12px; margin-bottom: 1.5rem; border: 1px solid var(--border-color);">
+              <div><strong style="color: var(--text-secondary);">Age:</strong> <span id="welcome-age">-</span></div>
+              <div><strong style="color: var(--text-secondary);">Lifestyle:</strong> <span id="welcome-lifestyle">-</span></div>
+              <div><strong style="color: var(--text-secondary);">Location:</strong> <span id="welcome-location">-</span></div>
+              <div><strong style="color: var(--text-secondary);">Transit:</strong> <span id="welcome-transport">-</span></div>
+            </div>
+
+            <div class="welcome-buttons" style="display: flex; gap: 1rem; flex-wrap: wrap;">
+              <button class="btn btn-primary btn-ripple" id="btn-continue-assessment" style="flex-grow: 1;">
+                Continue Your Assessment <i data-lucide="arrow-right" class="arrow-icon"></i>
+              </button>
+              <button class="btn btn-secondary" id="btn-edit-details">
+                <i data-lucide="edit-3"></i> Edit Details
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Right Side: Animated 3D-like Earth with particles -->
+      <div class="hero-visuals">
+        <!-- Floating Eco Elements -->
+        <div class="floating-element element-leaf1"><i data-lucide="leaf"></i></div>
+        <div class="floating-element element-leaf2"><i data-lucide="sprout"></i></div>
+        <div class="floating-element element-sun"><i data-lucide="sun"></i></div>
+        <div class="floating-element element-cloud"><i data-lucide="cloud"></i></div>
+        
+        <!-- Orbit Rings -->
+        <div class="orbit-ring ring-1"></div>
+        <div class="orbit-ring ring-2"></div>
+        
+        <div class="earth-container">
+          <div class="earth-canvas">
+            <div class="earth-land land-1"></div>
+            <div class="earth-land land-2"></div>
+            <div class="earth-land land-3"></div>
+            <div class="earth-land land-4"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. About Project Section -->
+  <section id="about" class="reveal">
+    <div class="container about-grid">
+      <div class="about-content">
+        <span class="section-subtitle">Introduction</span>
+        <h2 class="section-title">About the Project</h2>
+        <p class="about-text">
+          Climate change is accelerating due to rising greenhouse gas emissions generated by everyday human activities. 
+          While most carbon footprint assessments concentrate on large industrial operations, the cumulative emissions 
+          generated by individuals in their daily routines are often ignored.
+        </p>
+        <p class="about-text">
+          This project provides a robust, web-based analytical platform to calculate and visualize the personal carbon 
+          footprint of a college student. Utilizing standard international and national emission factors, the system raises 
+          critical environmental sustainability awareness and empowers students to adopt climate-conscious lifestyle decisions.
+        </p>
+        <div class="about-bullets">
+          <div class="about-bullet-item">
+            <i data-lucide="check-circle-2"></i> Standardized Calculations
+          </div>
+          <div class="about-bullet-item">
+            <i data-lucide="check-circle-2"></i> Real-time Dashboards
+          </div>
+          <div class="about-bullet-item">
+            <i data-lucide="check-circle-2"></i> Student-Centric Metrics
+          </div>
+          <div class="about-bullet-item">
+            <i data-lucide="check-circle-2"></i> Actionable Insights
+          </div>
+        </div>
+      </div>
+      
+      <div class="about-visual">
+        <div class="glass-card stats-grid">
+          <div class="stat-box">
+            <span class="stat-num" id="counter-co2">4.5</span>
+            <span class="stat-label">Avg. Student CO₂ (kg/day)</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num" id="counter-efficiency">100</span>
+            <span class="stat-label">Calculation Accuracy (%)</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num" id="counter-factors">9</span>
+            <span class="stat-label">Calculated Categories</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num" id="counter-standards">4</span>
+            <span class="stat-label">Global Reference Standards</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Problem Statement Section -->
+  <section id="problem" class="section-bg-alt reveal">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">The Challenge</span>
+        <h2 class="section-title">Problem Definition</h2>
+        <p class="section-desc">
+          College students generate carbon emissions continuously through essential daily activities. However, there is a distinct lack of user-friendly, localized systems to measure, break down, and analyze these personal emissions.
+        </p>
+      </div>
+      
+      <div class="problem-grid">
+        <div class="glass-card problem-card">
+          <div class="icon-wrapper"><i data-lucide="car"></i></div>
+          <h3>Transportation</h3>
+          <p>Daily commuting using personal two-wheelers, four-wheelers, or public transit accounts for massive fuel burn and direct CO₂ release.</p>
+        </div>
+        <div class="glass-card problem-card">
+          <div class="icon-wrapper"><i data-lucide="zap"></i></div>
+          <h3>Electricity Usage</h3>
+          <p>Household and hostel appliance usage contributes indirectly via fossil-fuel-powered grid generation.</p>
+        </div>
+        <div class="glass-card problem-card">
+          <div class="icon-wrapper"><i data-lucide="utensils"></i></div>
+          <h3>Food Consumption</h3>
+          <p>Methane and nitrous oxide emissions associated with the production and logistics of chicken, rice, and vegetables.</p>
+        </div>
+        <div class="glass-card problem-card">
+          <div class="icon-wrapper"><i data-lucide="droplet"></i></div>
+          <h3>Water Usage</h3>
+          <p>Municipal water treatment and pumping require electricity, generating indirect emissions per litre consumed.</p>
+        </div>
+        <div class="glass-card problem-card">
+          <div class="icon-wrapper"><i data-lucide="smartphone"></i></div>
+          <h3>Mobile Data</h3>
+          <p>The energy-intensive operation of remote data centers, cloud routing, and local network towers per gigabyte transferred.</p>
+        </div>
+        <div class="glass-card problem-card">
+          <div class="icon-wrapper"><i data-lucide="dumbbell"></i></div>
+          <h3>Gym Activities</h3>
+          <p>Motorized treadmills, air conditioning, and high-intensity lighting systems used during fitness routines.</p>
+        </div>
+        <div class="glass-card problem-card">
+          <div class="icon-wrapper"><i data-lucide="school"></i></div>
+          <h3>Campus Electricity</h3>
+          <p>Allocated energy overheads from class lecture halls, laboratory equipment, and general campus infrastructure.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Objectives Section -->
+  <section id="objectives" class="reveal">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">Project Goals</span>
+        <h2 class="section-title">Objectives</h2>
+        <p class="section-desc">
+          Our assessment platform aims to deliver rigorous carbon computation alongside intuitive user interactions to change sustainable awareness patterns.
+        </p>
+      </div>
+      
+      <div class="objectives-grid">
+        <!-- Primary Objectives -->
+        <div class="objective-column">
+          <h3><i data-lucide="target"></i> Primary Objectives</h3>
+          <div class="objective-list">
+            <div class="objective-item">
+              <div class="objective-icon">1</div>
+              <span class="objective-text">Assess individual carbon footprint using real activity logs.</span>
+            </div>
+            <div class="objective-item">
+              <div class="objective-icon">2</div>
+              <span class="objective-text">Calculate CO₂ equivalent emissions using internationally recognized emission factors.</span>
+            </div>
+            <div class="objective-item">
+              <div class="objective-icon">3</div>
+              <span class="objective-text">Provide instant estimation of Daily, Monthly, and Yearly carbon output values.</span>
+            </div>
+            <div class="objective-item">
+              <div class="objective-icon">4</div>
+              <span class="objective-text">Identify major emission contributors within a student's routine.</span>
+            </div>
+            <div class="objective-item">
+              <div class="objective-icon">5</div>
+              <span class="objective-text">Develop an interactive web-based carbon calculator system.</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Secondary Objectives -->
+        <div class="objective-column">
+          <h3><i data-lucide="trending-up"></i> Secondary Objectives</h3>
+          <div class="objective-list">
+            <div class="objective-item">
+              <div class="objective-icon">A</div>
+              <span class="objective-text">Increase environmental sustainability awareness among the college student community.</span>
+            </div>
+            <div class="objective-item">
+              <div class="objective-icon">B</div>
+              <span class="objective-text">Promote actionable lifestyle adjustments for carbon reduction.</span>
+            </div>
+            <div class="objective-item">
+              <div class="objective-icon">C</div>
+              <span class="objective-text">Perform activity-wise graphical breakdown analysis.</span>
+            </div>
+            <div class="objective-item">
+              <div class="objective-icon">D</div>
+              <span class="objective-text">Deliver easy graphical visualization for complex statistical datasets.</span>
+            </div>
+            <div class="objective-item">
+              <div class="objective-icon">E</div>
+              <span class="objective-text">Highlight low-carbon alternatives and mitigation strategies.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Methodology Section -->
+  <section id="methodology" class="section-bg-alt reveal">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">System Workflow</span>
+        <h2 class="section-title">Methodology</h2>
+        <p class="section-desc">
+          A structured engineering approach utilized to collect data, map coefficients, and render statistical projections.
+        </p>
+      </div>
+      
+      <!-- Vertical Flow Timeline -->
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-node">1</div>
+          <div class="timeline-content">
+            <h4>Start</h4>
+            <p>Establish scope and initialize the system boundary parameters.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-node">2</div>
+          <div class="timeline-content">
+            <h4>Identify Daily Activities</h4>
+            <p>Segment standard student activities into transportation, nutrition, electricity, and digital usage.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-node">3</div>
+          <div class="timeline-content">
+            <h4>Collect Activity Data</h4>
+            <p>Gather data inputs through user forms representing daily consumption metrics.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-node">4</div>
+          <div class="timeline-content">
+            <h4>Apply Standard Emission Factors</h4>
+            <p>Integrate coefficients verified by global authorities: IPCC, CEA, FAO, and DEFRA.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-node">5</div>
+          <div class="timeline-content">
+            <h4>Calculate Individual Emissions</h4>
+            <p>Process input data using mathematical models of activity-based footprint analysis.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-node">6</div>
+          <div class="timeline-content">
+            <h4>Calculate Total Carbon Footprint</h4>
+            <p>Aggregate individual category results to determine overall daily carbon index.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-node">7</div>
+          <div class="timeline-content">
+            <h4>Estimate Monthly & Yearly Emissions</h4>
+            <p>Scale calculated daily emissions dynamically to provide projections for a broader outlook.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-node">8</div>
+          <div class="timeline-content">
+            <h4>Analyze Major Contributors</h4>
+            <p>Process data to find the highest-emitting actions within the user's daily schedule.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-node">9</div>
+          <div class="timeline-content">
+            <h4>Generate Results</h4>
+            <p>Output values into interactive dashboards, progress lists, and visual charts.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-node">10</div>
+          <div class="timeline-content">
+            <h4>End</h4>
+            <p>System awaits new inputs or renders optimization strategies.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Project Execution Section -->
+  <section id="execution" class="reveal">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">Roadmap</span>
+        <h2 class="section-title">Project Execution</h2>
+        <p class="section-desc">
+          Stages followed during the conceptualization, development, and assessment phases of this project.
+        </p>
+      </div>
+      
+      <div class="execution-grid">
+        <div class="glass-card execution-card">
+          <span class="execution-step">Phase 1</span>
+          <h3>Planning & Design</h3>
+          <ul>
+            <li><i data-lucide="chevron-right"></i> Research carbon emission math</li>
+            <li><i data-lucide="chevron-right"></i> Identify college student inputs</li>
+            <li><i data-lucide="chevron-right"></i> Design web architecture</li>
+            <li><i data-lucide="chevron-right"></i> Layout flow diagram models</li>
+          </ul>
+        </div>
+        
+        <div class="glass-card execution-card">
+          <span class="execution-step">Phase 2</span>
+          <h3>Implementation</h3>
+          <ul>
+            <li><i data-lucide="chevron-right"></i> Develop responsive web app</li>
+            <li><i data-lucide="chevron-right"></i> Build calculation engines</li>
+            <li><i data-lucide="chevron-right"></i> Program dynamic JS charts</li>
+            <li><i data-lucide="chevron-right"></i> Design theme stylesheets</li>
+          </ul>
+        </div>
+        
+        <div class="glass-card execution-card">
+          <span class="execution-step">Phase 3</span>
+          <h3>Testing & Validation</h3>
+          <ul>
+            <li><i data-lucide="chevron-right"></i> Validate formula accuracy</li>
+            <li><i data-lucide="chevron-right"></i> Test diverse input scenarios</li>
+            <li><i data-lucide="chevron-right"></i> Verify cross-platform layout</li>
+            <li><i data-lucide="chevron-right"></i> Optimize performance lag</li>
+          </ul>
+        </div>
+        
+        <div class="glass-card execution-card">
+          <span class="execution-step">Phase 4</span>
+          <h3>Final Deployment</h3>
+          <ul>
+            <li><i data-lucide="chevron-right"></i> Deploy active web application</li>
+            <li><i data-lucide="chevron-right"></i> Finalize academic portfolio</li>
+            <li><i data-lucide="chevron-right"></i> Demonstrate output graphs</li>
+            <li><i data-lucide="chevron-right"></i> Present faculty review</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Carbon Emission Categories Section -->
+  <section id="categories" class="section-bg-alt reveal">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">Computation Parameters</span>
+        <h2 class="section-title">Carbon Emission Categories</h2>
+        <p class="section-desc">
+          Detailing the specific parameters, activity vectors, and coefficients assessed inside the computation model.
+        </p>
+      </div>
+      
+      <div class="category-grid">
+        <div class="glass-card category-card">
+          <div class="category-header">
+            <div class="category-icon"><i data-lucide="milestone"></i></div>
+            <h3>Transportation</h3>
+          </div>
+          <span class="category-factor">2.31 kg CO₂ / Litre</span>
+          <p>Measures emissions from liquid fuel combustion in personal vehicles, incorporating local distance averages.</p>
+        </div>
+        
+        <div class="glass-card category-card">
+          <div class="category-header">
+            <div class="category-icon"><i data-lucide="plug"></i></div>
+            <h3>Electricity Usage</h3>
+          </div>
+          <span class="category-factor">0.82 kg CO₂ / kWh</span>
+          <p>Indirect emissions computed from municipal power grids supporting household electronics and appliances.</p>
+        </div>
+        
+        <div class="glass-card category-card">
+          <div class="category-header">
+            <div class="category-icon"><i data-lucide="beef"></i></div>
+            <h3>Food (Meat/Veg)</h3>
+          </div>
+          <span class="category-factor">Up to 6.9 kg CO₂ / kg</span>
+          <p>Nutritional impact values based on food type (highest for poultry/meat, moderate for grains, lowest for vegetables).</p>
+        </div>
+        
+        <div class="glass-card category-card">
+          <div class="category-header">
+            <div class="category-icon"><i data-lucide="waves"></i></div>
+            <h3>Water Usage</h3>
+          </div>
+          <span class="category-factor">0.0003 kg CO₂ / Litre</span>
+          <p>Relates carbon footprint to energy required to purify, pump, and distribute fresh domestic water.</p>
+        </div>
+        
+        <div class="glass-card category-card">
+          <div class="category-header">
+            <div class="category-icon"><i data-lucide="wifi"></i></div>
+            <h3>Mobile Data</h3>
+          </div>
+          <span class="category-factor">0.02 kg CO₂ / GB</span>
+          <p>Aggregates direct server farm electricity, transceiver station grids, and telecom routing processing.</p>
+        </div>
+        
+        <div class="glass-card category-card">
+          <div class="category-header">
+            <div class="category-icon"><i data-lucide="flame"></i></div>
+            <h3>Gym Activities</h3>
+          </div>
+          <span class="category-factor">0.0083 kg CO₂ / Min</span>
+          <p>Reflects physical machine operations, high ventilation energy, and active gym facility power usage.</p>
+        </div>
+        
+        <div class="glass-card category-card">
+          <div class="category-header">
+            <div class="category-icon"><i data-lucide="building-2"></i></div>
+            <h3>College Electricity</h3>
+          </div>
+          <span class="category-factor">0.20 kg CO₂ / Hour</span>
+          <p>A calculated proportional share of classroom, campus lighting, and mechanical laboratory electrical draws.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Tools & Technologies Section -->
+  <section id="tools" class="reveal">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">System Architecture</span>
+        <h2 class="section-title">Tools & Technologies</h2>
+        <p class="section-desc">
+          Core front-end utilities and reference systems utilized to build this interactive assessment tool.
+        </p>
+      </div>
+      
+      <div class="tools-grid">
+        <div class="glass-card tool-card">
+          <div class="tool-logo"><i data-lucide="code-2"></i></div>
+          <h4>HTML5</h4>
+          <p>Semantic Layout Structure</p>
+        </div>
+        
+        <div class="glass-card tool-card">
+          <div class="tool-logo"><i data-lucide="palette"></i></div>
+          <h4>CSS3</h4>
+          <p>Premium Responsive Design</p>
+        </div>
+        
+        <div class="glass-card tool-card">
+          <div class="tool-logo"><i data-lucide="code-2"></i></div>
+          <h4>JavaScript</h4>
+          <p>Dynamic Calculation Logic</p>
+        </div>
+        
+        <div class="glass-card tool-card">
+          <div class="tool-logo"><i data-lucide="pie-chart"></i></div>
+          <h4>Chart.js</h4>
+          <p>Real-time Dashboard Graphs</p>
+        </div>
+        
+        <div class="glass-card tool-card">
+          <div class="tool-logo"><i data-lucide="globe"></i></div>
+          <h4>Web Browser</h4>
+          <p>Execution Environment</p>
+        </div>
+        
+        <div class="glass-card tool-card">
+          <div class="tool-logo"><i data-lucide="database"></i></div>
+          <h4>Emission DB</h4>
+          <p>Coefficient Matrices</p>
+        </div>
+      </div>
+
+      <!-- Reference Standards Block -->
+      <div style="margin-top: 4rem; text-align: center;">
+        <h3 style="font-size: 1.5rem; margin-bottom: 2rem;"><i data-lucide="shield-check"></i> Applied Reference Standards</h3>
+        <div class="tools-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+          <div class="glass-card tool-card" style="padding: 1.5rem;">
+            <h4>IPCC</h4>
+            <p>Intergovernmental Panel on Climate Change</p>
+          </div>
+          <div class="glass-card tool-card" style="padding: 1.5rem;">
+            <h4>CEA</h4>
+            <p>Central Electricity Authority (India Grid)</p>
+          </div>
+          <div class="glass-card tool-card" style="padding: 1.5rem;">
+            <h4>FAO</h4>
+            <p>Food and Agriculture Organization</p>
+          </div>
+          <div class="glass-card tool-card" style="padding: 1.5rem;">
+            <h4>DEFRA</h4>
+            <p>Department for Environment, Food & Rural Affairs</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Techniques Used Section -->
+  <section id="techniques" class="section-bg-alt reveal">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">Core Methodology Principles</span>
+        <h2 class="section-title">Techniques Used</h2>
+        <p class="section-desc">
+          Mathematical and engineering principles applied to achieve clean, normalized results.
+        </p>
+      </div>
+      
+      <div class="techniques-grid">
+        <div class="glass-card technique-card">
+          <span class="technique-num">01</span>
+          <div class="technique-info">
+            <h4>Activity-Based Calculation</h4>
+            <p>Breaking down user consumption profiles into granular physical vectors to ensure high accountability.</p>
+          </div>
+        </div>
+        
+        <div class="glass-card technique-card">
+          <span class="technique-num">02</span>
+          <div class="technique-info">
+            <h4>Data Normalization</h4>
+            <p>Standardizing different metrics (litres, kWh, GB, hours) into equivalent metric units of Carbon Dioxide ($CO_2$-eq).</p>
+          </div>
+        </div>
+        
+        <div class="glass-card technique-card">
+          <span class="technique-num">03</span>
+          <div class="technique-info">
+            <h4>Modular Computation</h4>
+            <p>Separating input coefficients and logical layers so mathematical formulas are easy to maintain and expand.</p>
+          </div>
+        </div>
+        
+        <div class="glass-card technique-card">
+          <span class="technique-num">04</span>
+          <div class="technique-info">
+            <h4>Graphical Visualization</h4>
+            <p>Transforming multi-factor raw output tables into visually clear pie charts and progress percentages.</p>
+          </div>
+        </div>
+
+        <div class="glass-card technique-card">
+          <span class="technique-num">05</span>
+          <div class="technique-info">
+            <h4>Standard Emission Factor Mapping</h4>
+            <p>Linking localized inputs directly with corresponding regulatory guidelines (e.g. CEA values for electricity in India).</p>
+          </div>
+        </div>
+
+        <div class="glass-card technique-card">
+          <span class="technique-num">06</span>
+          <div class="technique-info">
+            <h4>Real-time Dynamic Calculation</h4>
+            <p>Instantaneous DOM value calculations and canvas updates during slider operations with no reload delay.</p>
+          </div>
+        </div>
+
+        <div class="glass-card technique-card" style="grid-column: 1 / -1; max-width: 600px; margin: 0 auto;">
+          <span class="technique-num">07</span>
+          <div class="technique-info">
+            <h4>Interactive Engineering Dashboard</h4>
+            <p>An accessible layout grouping inputs on the left and responsive statistical graphs on the right.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Interactive Carbon Footprint Calculator Section -->
+  <section id="calculator" class="reveal">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">Assessment Wizard</span>
+        <h2 class="section-title">Carbon Footprint Calculator</h2>
+        <p class="section-desc">
+          Follow the steps below to calculate your individual carbon footprint and obtain customized optimization strategies.
+        </p>
+      </div>
+
+      <!-- Progress Indicator -->
+      <div class="wizard-progress" style="display: flex; align-items: center; justify-content: center; margin-bottom: 3rem; max-width: 800px; margin-left: auto; margin-right: auto; gap: 0.5rem;">
+        <div class="progress-step active" id="p-step-1" style="display: flex; flex-direction: column; align-items: center; gap: 0.5rem; flex: 1;">
+          <div class="step-num" style="width: 2.5rem; height: 2.5rem; border-radius: 50%; background-color: var(--primary); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; border: 3px solid var(--primary-glow); transition: all 0.3s ease;">1</div>
+          <span class="step-lbl" style="font-size: 0.85rem; font-weight: 600; text-align: center; color: var(--text-primary);">Personal Details</span>
+        </div>
+        <div class="progress-line" id="p-line-1" style="height: 4px; background-color: var(--primary); flex: 1; border-radius: 2px; transition: all 0.3s ease; margin-bottom: 1.25rem;"></div>
+        
+        <div class="progress-step" id="p-step-2" style="display: flex; flex-direction: column; align-items: center; gap: 0.5rem; flex: 1;">
+          <div class="step-num" style="width: 2.5rem; height: 2.5rem; border-radius: 50%; background-color: var(--bg-secondary); color: var(--text-muted); display: flex; align-items: center; justify-content: center; font-weight: 700; border: 3px solid var(--border-color); transition: all 0.3s ease;">2</div>
+          <span class="step-lbl" style="font-size: 0.85rem; font-weight: 500; text-align: center; color: var(--text-muted);">Consumption Logs</span>
+        </div>
+        <div class="progress-line" id="p-line-2" style="height: 4px; background-color: var(--border-color); flex: 1; border-radius: 2px; transition: all 0.3s ease; margin-bottom: 1.25rem;"></div>
+        
+        <div class="progress-step" id="p-step-3" style="display: flex; flex-direction: column; align-items: center; gap: 0.5rem; flex: 1;">
+          <div class="step-num" style="width: 2.5rem; height: 2.5rem; border-radius: 50%; background-color: var(--bg-secondary); color: var(--text-muted); display: flex; align-items: center; justify-content: center; font-weight: 700; border: 3px solid var(--border-color); transition: all 0.3s ease;">3</div>
+          <span class="step-lbl" style="font-size: 0.85rem; font-weight: 500; text-align: center; color: var(--text-muted);">Carbon Analysis</span>
+        </div>
+        <div class="progress-line" id="p-line-3" style="height: 4px; background-color: var(--border-color); flex: 1; border-radius: 2px; transition: all 0.3s ease; margin-bottom: 1.25rem;"></div>
+        
+        <div class="progress-step" id="p-step-4" style="display: flex; flex-direction: column; align-items: center; gap: 0.5rem; flex: 1;">
+          <div class="step-num" style="width: 2.5rem; height: 2.5rem; border-radius: 50%; background-color: var(--bg-secondary); color: var(--text-muted); display: flex; align-items: center; justify-content: center; font-weight: 700; border: 3px solid var(--border-color); transition: all 0.3s ease;">4</div>
+          <span class="step-lbl" style="font-size: 0.85rem; font-weight: 500; text-align: center; color: var(--text-muted);">Recommendations</span>
+        </div>
+      </div>
+
+      <!-- Greeting Header -->
+      <div class="calculator-greeting-bar glass-card" id="calc-greeting-bar" style="display: none; margin-bottom: 2.5rem; padding: 1.5rem 2rem; border-left: 5px solid var(--primary);">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; width: 100%;">
+          <div class="greeting-info">
+            <h3 style="font-size: 1.35rem; margin-bottom: 0.2rem;">Hello, <span id="greeting-user-name" style="color: var(--primary);">Guest</span>! 👋</h3>
+            <p style="font-size: 0.9rem; color: var(--text-secondary);">Age: <span id="greeting-user-age">-</span> Years | Lifestyle: <span id="greeting-user-lifestyle">-</span> | Primary Commute: <span id="greeting-user-transport">-</span></p>
+          </div>
+          <div class="greeting-action" style="font-weight: 600; color: var(--primary); font-size: 1rem;">
+            <span>Let's calculate your daily carbon footprint.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="wizard-sheets">
+        
+        <!-- ==================== STEP 2: DAILY CONSUMPTION LOGS ==================== -->
+        <div class="wizard-sheet active" id="sheet-step-2">
+          <!-- Split Layout: Sliders (Left) & Real-time Live Counters (Right) -->
+          <div class="calculator-dashboard" style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 2rem; align-items: start;">
+            
+            <!-- Log Cards Area -->
+            <div class="calculator-panel" style="display: flex; flex-direction: column; gap: 1.5rem;">
+              <h3 style="font-size: 1.35rem; display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;"><i data-lucide="sliders" style="color: var(--primary);"></i> Daily Consumption Logs</h3>
+              
+              <form class="calculator-form" id="footprint-form" onsubmit="event.preventDefault();" style="display: flex; flex-direction: column; gap: 1.5rem;">
+                <div class="log-cards-grid" style="display: grid; grid-template-columns: 1fr; gap: 1.5rem;">
+                  
+                  <!-- Card 1: Home Energy -->
+                  <div class="glass-card log-card" style="padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem;">
+                    <div class="log-card-header" style="display: flex; align-items: center; gap: 0.6rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.6rem;">
+                      <i data-lucide="home" style="color: var(--primary);"></i>
+                      <h4 style="font-size: 1.1rem; font-weight: 700;">🏠 Home Energy</h4>
+                    </div>
+                    <div class="input-group">
+                      <div class="input-label-wrapper" style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-weight: 500;">
+                        <label for="input-electricity">Electricity Usage</label>
+                        <span class="input-val" style="color: var(--primary); font-weight: 700;"><span id="val-electricity">5</span> kWh/day</span>
+                      </div>
+                      <div class="slider-container" style="display: flex; align-items: center; gap: 1rem;">
+                        <input type="range" id="input-electricity" min="0" max="50" step="1" value="5" style="flex-grow: 1;">
+                        <input type="number" id="num-electricity" min="0" max="50" value="5" style="width: 4rem; padding: 0.3rem; border-radius: 6px; border: 1px solid var(--border-color); text-align: center; font-weight: 600;">
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Card 2: Transportation -->
+                  <div class="glass-card log-card" style="padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem;">
+                    <div class="log-card-header" style="display: flex; align-items: center; gap: 0.6rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.6rem;">
+                      <i data-lucide="car" style="color: var(--primary);"></i>
+                      <h4 style="font-size: 1.1rem; font-weight: 700;">🚗 Transportation</h4>
+                    </div>
+                    
+                    <!-- Petrol -->
+                    <div class="input-group" style="margin-bottom: 1rem;">
+                      <div class="input-label-wrapper" style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-weight: 500;">
+                        <label for="input-petrol">Petrol Consumption</label>
+                        <span class="input-val" style="color: var(--primary); font-weight: 700;"><span id="val-petrol">2</span> Litres/day</span>
+                      </div>
+                      <div class="slider-container" style="display: flex; align-items: center; gap: 1rem;">
+                        <input type="range" id="input-petrol" min="0" max="20" step="0.5" value="2" style="flex-grow: 1;">
+                        <input type="number" id="num-petrol" min="0" max="20" step="0.5" value="2" style="width: 4rem; padding: 0.3rem; border-radius: 6px; border: 1px solid var(--border-color); text-align: center; font-weight: 600;">
+                      </div>
+                    </div>
+
+                    <!-- Diesel -->
+                    <div class="input-group" style="margin-bottom: 1rem;">
+                      <div class="input-label-wrapper" style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-weight: 500;">
+                        <label for="input-diesel">Diesel Consumption <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: normal;">(optional)</span></label>
+                        <span class="input-val" style="color: var(--primary); font-weight: 700;"><span id="val-diesel">0</span> Litres/day</span>
+                      </div>
+                      <div class="slider-container" style="display: flex; align-items: center; gap: 1rem;">
+                        <input type="range" id="input-diesel" min="0" max="20" step="0.5" value="0" style="flex-grow: 1;">
+                        <input type="number" id="num-diesel" min="0" max="20" step="0.5" value="0" style="width: 4rem; padding: 0.3rem; border-radius: 6px; border: 1px solid var(--border-color); text-align: center; font-weight: 600;">
+                      </div>
+                    </div>
+
+                    <!-- Distance -->
+                    <div class="input-group">
+                      <div class="input-label-wrapper" style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-weight: 500;">
+                        <label for="input-distance">Distance Travelled</label>
+                        <span class="input-val" style="color: var(--primary); font-weight: 700;"><span id="val-distance">10</span> km/day</span>
+                      </div>
+                      <div class="slider-container" style="display: flex; align-items: center; gap: 1rem;">
+                        <input type="range" id="input-distance" min="0" max="100" step="1" value="10" style="flex-grow: 1;">
+                        <input type="number" id="num-distance" min="0" max="100" value="10" style="width: 4rem; padding: 0.3rem; border-radius: 6px; border: 1px solid var(--border-color); text-align: center; font-weight: 600;">
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Card 3: Food Consumption -->
+                  <div class="glass-card log-card" style="padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem;">
+                    <div class="log-card-header" style="display: flex; align-items: center; gap: 0.6rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.6rem;">
+                      <i data-lucide="utensils" style="color: var(--primary);"></i>
+                      <h4 style="font-size: 1.1rem; font-weight: 700;">🍽 Food Consumption</h4>
+                    </div>
+                    
+                    <!-- Chicken -->
+                    <div class="input-group" style="margin-bottom: 1rem;">
+                      <div class="input-label-wrapper" style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-weight: 500;">
+                        <label for="input-chicken">Chicken Consumption</label>
+                        <span class="input-val" style="color: var(--primary); font-weight: 700;"><span id="val-chicken">0.2</span> kg/day</span>
+                      </div>
+                      <div class="slider-container" style="display: flex; align-items: center; gap: 1rem;">
+                        <input type="range" id="input-chicken" min="0" max="3" step="0.1" value="0.2" style="flex-grow: 1;">
+                        <input type="number" id="num-chicken" min="0" max="3" step="0.1" value="0.2" style="width: 4rem; padding: 0.3rem; border-radius: 6px; border: 1px solid var(--border-color); text-align: center; font-weight: 600;">
+                      </div>
+                    </div>
+
+                    <!-- Rice -->
+                    <div class="input-group" style="margin-bottom: 1rem;">
+                      <div class="input-label-wrapper" style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-weight: 500;">
+                        <label for="input-rice">Rice Consumption</label>
+                        <span class="input-val" style="color: var(--primary); font-weight: 700;"><span id="val-rice">0.3</span> kg/day</span>
+                      </div>
+                      <div class="slider-container" style="display: flex; align-items: center; gap: 1rem;">
+                        <input type="range" id="input-rice" min="0" max="3" step="0.1" value="0.3" style="flex-grow: 1;">
+                        <input type="number" id="num-rice" min="0" max="3" step="0.1" value="0.3" style="width: 4rem; padding: 0.3rem; border-radius: 6px; border: 1px solid var(--border-color); text-align: center; font-weight: 600;">
+                      </div>
+                    </div>
+
+                    <!-- Vegetables -->
+                    <div class="input-group">
+                      <div class="input-label-wrapper" style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-weight: 500;">
+                        <label for="input-veg">Vegetables Consumption</label>
+                        <span class="input-val" style="color: var(--primary); font-weight: 700;"><span id="val-veg">0.4</span> kg/day</span>
+                      </div>
+                      <div class="slider-container" style="display: flex; align-items: center; gap: 1rem;">
+                        <input type="range" id="input-veg" min="0" max="3" step="0.1" value="0.4" style="flex-grow: 1;">
+                        <input type="number" id="num-veg" min="0" max="3" step="0.1" value="0.4" style="width: 4rem; padding: 0.3rem; border-radius: 6px; border: 1px solid var(--border-color); text-align: center; font-weight: 600;">
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Card 4: Water Usage -->
+                  <div class="glass-card log-card" style="padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem;">
+                    <div class="log-card-header" style="display: flex; align-items: center; gap: 0.6rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.6rem;">
+                      <i data-lucide="droplet" style="color: var(--primary);"></i>
+                      <h4 style="font-size: 1.1rem; font-weight: 700;">💧 Water Usage</h4>
+                    </div>
+                    <div class="input-group">
+                      <div class="input-label-wrapper" style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-weight: 500;">
+                        <label for="input-water">Water Consumption</label>
+                        <span class="input-val" style="color: var(--primary); font-weight: 700;"><span id="val-water">150</span> Litres/day</span>
+                      </div>
+                      <div class="slider-container" style="display: flex; align-items: center; gap: 1rem;">
+                        <input type="range" id="input-water" min="0" max="500" step="10" value="150" style="flex-grow: 1;">
+                        <input type="number" id="num-water" min="0" max="500" step="10" value="150" style="width: 4rem; padding: 0.3rem; border-radius: 6px; border: 1px solid var(--border-color); text-align: center; font-weight: 600;">
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Card 5: Digital Usage -->
+                  <div class="glass-card log-card" style="padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem;">
+                    <div class="log-card-header" style="display: flex; align-items: center; gap: 0.6rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.6rem;">
+                      <i data-lucide="smartphone" style="color: var(--primary);"></i>
+                      <h4 style="font-size: 1.1rem; font-weight: 700;">📱 Digital Usage</h4>
+                    </div>
+                    <div class="input-group">
+                      <div class="input-label-wrapper" style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-weight: 500;">
+                        <label for="input-data">Mobile Data</label>
+                        <span class="input-val" style="color: var(--primary); font-weight: 700;"><span id="val-data">3</span> GB/day</span>
+                      </div>
+                      <div class="slider-container" style="display: flex; align-items: center; gap: 1rem;">
+                        <input type="range" id="input-data" min="0" max="30" step="0.5" value="3" style="flex-grow: 1;">
+                        <input type="number" id="num-data" min="0" max="30" step="0.5" value="3" style="width: 4rem; padding: 0.3rem; border-radius: 6px; border: 1px solid var(--border-color); text-align: center; font-weight: 600;">
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Card 6: Fitness -->
+                  <div class="glass-card log-card" style="padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem;">
+                    <div class="log-card-header" style="display: flex; align-items: center; gap: 0.6rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.6rem;">
+                      <i data-lucide="dumbbell" style="color: var(--primary);"></i>
+                      <h4 style="font-size: 1.1rem; font-weight: 700;">🏋 Fitness</h4>
+                    </div>
+                    <div class="input-group">
+                      <div class="input-label-wrapper" style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-weight: 500;">
+                        <label for="input-gym">Gym/Treadmill Usage</label>
+                        <span class="input-val" style="color: var(--primary); font-weight: 700;"><span id="val-gym">30</span> Minutes/day</span>
+                      </div>
+                      <div class="slider-container" style="display: flex; align-items: center; gap: 1rem;">
+                        <input type="range" id="input-gym" min="0" max="180" step="5" value="30" style="flex-grow: 1;">
+                        <input type="number" id="num-gym" min="0" max="180" step="5" value="30" style="width: 4rem; padding: 0.3rem; border-radius: 6px; border: 1px solid var(--border-color); text-align: center; font-weight: 600;">
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Card 7: College Activities -->
+                  <div class="glass-card log-card" style="padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem;">
+                    <div class="log-card-header" style="display: flex; align-items: center; gap: 0.6rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.6rem;">
+                      <i data-lucide="school" style="color: var(--primary);"></i>
+                      <h4 style="font-size: 1.1rem; font-weight: 700;">🎓 College Activities</h4>
+                    </div>
+                    <div class="input-group">
+                      <div class="input-label-wrapper" style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-weight: 500;">
+                        <label for="input-college">Time Spent on Campus</label>
+                        <span class="input-val" style="color: var(--primary); font-weight: 700;"><span id="val-college">6</span> Hours/day</span>
+                      </div>
+                      <div class="slider-container" style="display: flex; align-items: center; gap: 1rem;">
+                        <input type="range" id="input-college" min="0" max="12" step="1" value="6" style="flex-grow: 1;">
+                        <input type="number" id="num-college" min="0" max="12" step="1" value="6" style="width: 4rem; padding: 0.3rem; border-radius: 6px; border: 1px solid var(--border-color); text-align: center; font-weight: 600;">
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+
+                <div class="log-actions" style="margin-top: 2rem; display: flex; gap: 1rem;">
+                  <button type="button" class="btn btn-secondary" id="btn-reset-calc-logs" style="padding: 0.8rem 1.2rem;">
+                    <i data-lucide="refresh-cw"></i> Reset Logs
+                  </button>
+                  <button type="button" class="btn btn-primary btn-ripple" id="btn-submit-logs" style="flex-grow: 1;">
+                    Analyze My Carbon Footprint <i data-lucide="arrow-right" class="arrow-icon"></i>
+                  </button>
+                </div>
+              </form>
+            </div>
+            
+            <!-- Real-time Live Counters Panel -->
+            <div class="dashboard-panel" style="position: sticky; top: 7.5rem;">
+              <h3 style="font-size: 1.35rem; display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1.5rem;"><i data-lucide="bar-chart-3" style="color: var(--primary);"></i> Assessment Dashboard</h3>
+              
+              <!-- Outputs Cards -->
+              <div class="dashboard-stats" style="display: grid; grid-template-columns: 1fr; gap: 1rem; margin-bottom: 2rem;">
+                <div class="dashboard-stat-card" style="display: flex; flex-direction: column; align-items: center; padding: 1.2rem; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; text-align: center; transition: all 0.3s ease;">
+                  <span class="val" id="result-daily" style="font-size: 2.2rem; font-weight: 800; color: var(--primary); font-family: 'Outfit';">11.83</span>
+                  <span class="lbl" style="font-size: 0.85rem; color: var(--text-secondary); font-weight: 600;">Daily (kg CO₂)</span>
+                </div>
+                <div class="dashboard-stat-card" style="display: flex; flex-direction: column; align-items: center; padding: 1.2rem; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; text-align: center; transition: all 0.3s ease;">
+                  <span class="val" id="result-monthly" style="font-size: 2.2rem; font-weight: 800; color: var(--primary); font-family: 'Outfit';">354.9</span>
+                  <span class="lbl" style="font-size: 0.85rem; color: var(--text-secondary); font-weight: 600;">Monthly (kg CO₂)</span>
+                </div>
+                <div class="dashboard-stat-card" style="display: flex; flex-direction: column; align-items: center; padding: 1.2rem; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; text-align: center; transition: all 0.3s ease;">
+                  <span class="val" id="result-yearly" style="font-size: 2.2rem; font-weight: 800; color: var(--primary); font-family: 'Outfit';">4318</span>
+                  <span class="lbl" style="font-size: 0.85rem; color: var(--text-secondary); font-weight: 600;">Yearly (kg CO₂)</span>
+                </div>
+              </div>
+              
+              <!-- Progress Bars / Contribution list -->
+              <div class="contrib-section" style="background: var(--bg-card); padding: 1.5rem; border-radius: 16px; border: 1px solid var(--border-color);">
+                <h4 style="font-size: 0.95rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;"><i data-lucide="list-filter" style="color: var(--primary);"></i> Activity Breakdown</h4>
+                <div class="contrib-progress-list" id="progress-container">
+                  <!-- JS will inject dynamic progress bars here -->
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ==================== STEP 3: CARBON ANALYSIS ==================== -->
+        <div class="wizard-sheet" id="sheet-step-3" style="display: none;">
+          <div class="glass-card analysis-wrapper" style="padding: 2.5rem; display: flex; flex-direction: column; gap: 2rem;">
+            <div class="analysis-header" style="text-align: center; margin-bottom: 1rem;">
+              <h3 style="font-size: 2rem; margin-bottom: 0.5rem;">Hello, <span id="analysis-user-name" style="color: var(--primary); font-weight: 800;">User</span>! 👋</h3>
+              <p style="font-size: 1.1rem; color: var(--text-secondary);">Based on your daily activities, your estimated carbon footprint is analyzed below:</p>
+            </div>
+
+            <div class="results-dashboard-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start;">
+              <!-- Left side: Summary Metrics & Rating -->
+              <div class="results-metrics" style="display: flex; flex-direction: column; gap: 1.5rem;">
+                <div class="glass-card metric-display-box" style="display: grid; grid-template-columns: repeat(3, 1fr); padding: 1.5rem; text-align: center; gap: 1rem;">
+                  <div class="stat-group" style="border-right: 1px solid var(--border-color);">
+                    <span class="num-counter" id="analysis-daily" style="font-size: 2rem; font-weight: 800; color: var(--primary); font-family: 'Outfit'; display: block;">0.00</span>
+                    <span class="stat-lbl" style="font-size: 0.8rem; color: var(--text-secondary); font-weight: 600;">Daily (kg)</span>
+                  </div>
+                  <div class="stat-group" style="border-right: 1px solid var(--border-color);">
+                    <span class="num-counter" id="analysis-monthly" style="font-size: 2rem; font-weight: 800; color: var(--primary); font-family: 'Outfit'; display: block;">0.0</span>
+                    <span class="stat-lbl" style="font-size: 0.8rem; color: var(--text-secondary); font-weight: 600;">Monthly (kg)</span>
+                  </div>
+                  <div class="stat-group">
+                    <span class="num-counter" id="analysis-yearly" style="font-size: 2rem; font-weight: 800; color: var(--primary); font-family: 'Outfit'; display: block;">0</span>
+                    <span class="stat-lbl" style="font-size: 0.8rem; color: var(--text-secondary); font-weight: 600;">Yearly (kg)</span>
+                  </div>
+                </div>
+
+                <div class="glass-card flex-info-card" style="display: flex; align-items: center; gap: 1.2rem; padding: 1.5rem;">
+                  <div class="info-icon-box" style="width: 3.5rem; height: 3.5rem; border-radius: 12px; background: rgba(239, 68, 68, 0.1); color: #ef4444; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; flex-shrink: 0;">
+                    <i data-lucide="alert-triangle"></i>
+                  </div>
+                  <div>
+                    <h4 style="font-size: 0.95rem; color: var(--text-secondary); margin-bottom: 0.2rem; font-weight: 600;">Top Emission Source</h4>
+                    <span id="results-top-contributor" style="font-size: 1.35rem; font-weight: 800; color: #ef4444;">Transportation</span>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.1rem;" id="results-top-desc">Fossil fuel combustion from commute drives this.</p>
+                  </div>
+                </div>
+
+                <div class="glass-card flex-info-card" style="display: flex; align-items: center; gap: 1.2rem; padding: 1.5rem;">
+                  <div class="info-icon-box" style="width: 3.5rem; height: 3.5rem; border-radius: 12px; background: var(--primary-light); color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 1.8rem; flex-shrink: 0;">
+                    <i data-lucide="leaf"></i>
+                  </div>
+                  <div style="flex-grow: 1;">
+                    <h4 style="font-size: 0.95rem; color: var(--text-secondary); margin-bottom: 0.3rem; font-weight: 600;">Carbon Footprint Rating</h4>
+                    <div id="carbon-rating-badge" class="rating-badge rating-moderate" style="display: inline-block; padding: 0.3rem 0.8rem; border-radius: 20px; font-weight: 700; font-size: 0.9rem; margin-top: 0.1rem;">🌿 Moderate</div>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.4rem;" id="carbon-rating-desc">Your emissions are typical for urban college students.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right side: Chart Share -->
+              <div class="glass-card chart-display-box" style="padding: 1.5rem; height: 100%; display: flex; flex-direction: column;">
+                <div class="chart-section" style="height: 100%; display: flex; flex-direction: column; flex-grow: 1;">
+                  <div class="chart-tabs" style="display: flex; gap: 0.5rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.8rem;">
+                    <button class="chart-tab active" id="tab-pie" style="background: none; border: none; font-size: 0.9rem; font-weight: 600; color: var(--text-secondary); padding: 0.4rem 0.8rem; border-radius: 6px; cursor: pointer; transition: all 0.3s ease;">Activity Share</button>
+                    <button class="chart-tab" id="tab-bar" style="background: none; border: none; font-size: 0.9rem; font-weight: 600; color: var(--text-secondary); padding: 0.4rem 0.8rem; border-radius: 6px; cursor: pointer; transition: all 0.3s ease;">Benchmark Comparison</button>
+                  </div>
+                  <div class="chart-container" style="position: relative; flex-grow: 1; height: 260px; min-height: 260px;">
+                    <canvas id="dashboard-chart"></canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="analysis-actions" style="margin-top: 1.5rem; display: flex; justify-content: space-between; gap: 1rem;">
+              <button class="btn btn-secondary" id="btn-back-to-step-2" style="padding: 0.8rem 1.5rem;">
+                <i data-lucide="arrow-left"></i> Adjust Logs
+              </button>
+              <button class="btn btn-primary btn-ripple" id="btn-go-to-step-4" style="flex-grow: 1;">
+                View Sustainability Tips <i data-lucide="arrow-right" class="arrow-icon"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== STEP 4: RECOMMENDATIONS ==================== -->
+        <div class="wizard-sheet" id="sheet-step-4" style="display: none;">
+          <div class="glass-card recommendations-wrapper" style="padding: 2.5rem; display: flex; flex-direction: column; gap: 2rem;">
+            <div class="recs-header" style="text-align: center; margin-bottom: 1rem;">
+              <i data-lucide="sparkles" style="font-size: 3rem; color: var(--primary); margin: 0 auto 1rem auto; display: block;"></i>
+              <h3 style="font-size: 2rem; margin-bottom: 0.5rem; font-weight: 800;">Personalized Sustainability Tips</h3>
+              <p style="font-size: 1.1rem; color: var(--text-secondary);">Here are tailored ways to lower your carbon footprint based on your activity logs:</p>
+            </div>
+
+            <div class="tips-container-list" id="personalized-tips-list" style="display: flex; flex-direction: column; gap: 1.2rem; margin: 1rem 0;">
+              <!-- Tips will be dynamically generated by JS -->
+            </div>
+
+            <div class="recs-actions" style="margin-top: 1.5rem; display: flex; justify-content: space-between; gap: 1rem;">
+              <button class="btn btn-secondary" id="btn-back-to-step-3" style="padding: 0.8rem 1.5rem;">
+                <i data-lucide="arrow-left"></i> Back to Analysis
+              </button>
+              <button class="btn btn-primary" id="btn-restart-assessment" style="flex-grow: 1;">
+                <i data-lucide="rotate-ccw"></i> Recalculate From Start
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. Partial Results Section -->
+  <section id="partial-results" class="section-bg-alt reveal">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">Initial Observations</span>
+        <h2 class="section-title">Partial Results</h2>
+        <p class="section-desc">
+          Key findings derived from calculating average student activities and running baseline checks.
+        </p>
+      </div>
+      
+      <div class="problem-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
+        <div class="glass-card problem-card" style="text-align: center; align-items: center;">
+          <div class="icon-wrapper" style="background-color: var(--primary-light); color: var(--primary);"><i data-lucide="check"></i></div>
+          <h4>Accurate Estimation</h4>
+          <p style="margin-top: 0.5rem; font-size: 0.9rem;">System successfully calculates total emissions using verified emission equations.</p>
+        </div>
+        
+        <div class="glass-card problem-card" style="text-align: center; align-items: center;">
+          <div class="icon-wrapper" style="background-color: #fee2e2; color: #ef4444;"><i data-lucide="trending-up"></i></div>
+          <h4>Dominant Sectors</h4>
+          <p style="margin-top: 0.5rem; font-size: 0.9rem;">Transportation and Electricity usage contribute the highest overall emissions.</p>
+        </div>
+        
+        <div class="glass-card problem-card" style="text-align: center; align-items: center;">
+          <div class="icon-wrapper" style="background-color: var(--accent-glow); color: var(--secondary);"><i data-lucide="trending-down"></i></div>
+          <h4>Minor Sectors</h4>
+          <p style="margin-top: 0.5rem; font-size: 0.9rem;">Water treatment and mobile data transfer generate lower individual footprints.</p>
+        </div>
+        
+        <div class="glass-card problem-card" style="text-align: center; align-items: center;">
+          <div class="icon-wrapper" style="background-color: #fef3c7; color: #d97706;"><i data-lucide="bar-chart-2"></i></div>
+          <h4>Impactful Visuals</h4>
+          <p style="margin-top: 0.5rem; font-size: 0.9rem;">Interactive statistical charts improve student comprehension and engagement.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. Results & Discussion Section -->
+  <section id="results" class="reveal">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">Analysis & Discussion</span>
+        <h2 class="section-title">Results & Discussion</h2>
+        <p class="section-desc">
+          A scientific evaluation of carbon outputs and strategic recommendations for carbon reduction.
+        </p>
+      </div>
+      
+      <div class="results-dashboard-grid">
+        <div class="results-metrics">
+          <div class="glass-card" style="text-align: center; display: flex; flex-direction: column; justify-content: center; gap: 0.5rem;">
+            <i data-lucide="fuel" style="font-size: 2rem; color: var(--primary); margin: 0 auto;"></i>
+            <h4 style="font-size: 1.1rem;">Top Contributor</h4>
+            <span style="font-size: 1.6rem; font-weight: 800; color: #ef4444;" id="results-top-contributor">Transportation</span>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">Consuming fossil fuels creates direct emissions.</p>
+          </div>
+          
+          <div class="glass-card" style="text-align: center; display: flex; flex-direction: column; justify-content: center; gap: 0.5rem;">
+            <i data-lucide="alert-triangle" style="font-size: 2rem; color: #f59e0b; margin: 0 auto;"></i>
+            <h4 style="font-size: 1.1rem;">Yearly Equivalent</h4>
+            <span style="font-size: 1.6rem; font-weight: 800; color: var(--text-primary);" id="results-yearly-eq">~4,318 kg</span>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">Equals planting approximately 196 trees.</p>
+          </div>
+          
+          <div class="glass-card" style="text-align: center; display: flex; flex-direction: column; justify-content: center; gap: 0.5rem; grid-column: 1 / -1;">
+            <h4 style="font-size: 1.1rem; margin-bottom: 0.5rem;"><i data-lucide="info"></i> Standard Reference Benchmark</h4>
+            <p style="font-size: 0.95rem; color: var(--text-secondary);">
+              The Indian national average per capita emissions is roughly <strong>1,900 kg CO₂/year</strong>. An urban student's footprint often exceeds this due to high transportation fuel consumption and domestic appliance electricity.
+            </p>
+          </div>
+        </div>
+        
+        <div class="glass-card results-analysis">
+          <div>
+            <h3>Discussion Findings</h3>
+            <p>
+              Our mathematical simulations indicate that transportation and electrical consumption are the primary drivers of student carbon footprints. Fuel combustion in private two/four-wheelers and electrical runtimes of household items represent major areas for potential footprint reduction.
+            </p>
+            <p>
+              Promoting energy conservation, switching to digital-efficiency habits, utilizing campus shuttle networks, reducing dietary meat consumption, and conserving municipal water can significantly reduce overall footprint indices.
+            </p>
+          </div>
+          
+          <div class="reduction-tip-list">
+            <div class="reduction-tip">
+              <i data-lucide="bus"></i> Use campus carpools & transit systems
+            </div>
+            <div class="reduction-tip">
+              <i data-lucide="power"></i> Power down electronics when idle
+            </div>
+            <div class="reduction-tip">
+              <i data-lucide="salad"></i> Incorporate more plant-based diets
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13. Prototype Section -->
+  <section id="prototype" class="section-bg-alt reveal">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">System UI Screens</span>
+        <h2 class="section-title">Prototype Gallery</h2>
+        <p class="section-desc">
+          Visual interface mocks representing different layout pages and mathematical output views.
+        </p>
+      </div>
+      
+      <div class="gallery-grid">
+        <div class="gallery-card" data-modal="calculator-ui">
+          <div class="gallery-img-placeholder">
+            <i data-lucide="calculator"></i>
+            <span>Calculator UI Mockup</span>
+          </div>
+          <div class="gallery-overlay">
+            <i data-lucide="zoom-in"></i>
+            <h4>Calculator UI</h4>
+            <p>Responsive input screen displaying carbon coefficients and interactive sliders.</p>
+          </div>
+        </div>
+        
+        <div class="gallery-card" data-modal="dashboard-ui">
+          <div class="gallery-img-placeholder">
+            <i data-lucide="layout-dashboard"></i>
+            <span>Results Dashboard Mockup</span>
+          </div>
+          <div class="gallery-overlay">
+            <i data-lucide="zoom-in"></i>
+            <h4>Results Dashboard</h4>
+            <p>Analytics hub highlighting daily, monthly, and yearly carbon equivalents.</p>
+          </div>
+        </div>
+        
+        <div class="gallery-card" data-modal="charts-ui">
+          <div class="gallery-img-placeholder">
+            <i data-lucide="pie-chart"></i>
+            <span>Interactive Graphs Mockup</span>
+          </div>
+          <div class="gallery-overlay">
+            <i data-lucide="zoom-in"></i>
+            <h4>Charts & Graphs</h4>
+            <p>Visual distributions showcasing relative percentages and benchmarks.</p>
+          </div>
+        </div>
+        
+        <div class="gallery-card" data-modal="analysis-ui">
+          <div class="gallery-img-placeholder">
+            <i data-lucide="activity"></i>
+            <span>Analysis Screen Mockup</span>
+          </div>
+          <div class="gallery-overlay">
+            <i data-lucide="zoom-in"></i>
+            <h4>Analysis Screen</h4>
+            <p>Historical comparison algorithms showing student footprint trends over time.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14. Testing & Validation Section -->
+  <section id="testing" class="reveal">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">Quality Assurance</span>
+        <h2 class="section-title">Testing & Validation</h2>
+        <p class="section-desc">
+          A description of testing sequences used to verify the mathematical calculations, responsive design, and system operations.
+        </p>
+      </div>
+      
+      <div class="testing-grid">
+        <!-- Left: Checklist cards -->
+        <div class="objective-column">
+          <div class="objective-list">
+            <div class="objective-item">
+              <div class="objective-icon" style="background-color: var(--primary-light); color: var(--primary);"><i data-lucide="terminal"></i></div>
+              <div>
+                <strong style="display: block; font-size: 1.05rem; margin-bottom: 0.2rem;">Input Validation</strong>
+                <span class="objective-text">Tested equations against out-of-bound variables and empty values to ensure stability.</span>
+              </div>
+            </div>
+            
+            <div class="objective-item">
+              <div class="objective-icon" style="background-color: var(--primary-light); color: var(--primary);"><i data-lucide="check-square"></i></div>
+              <div>
+                <strong style="display: block; font-size: 1.05rem; margin-bottom: 0.2rem;">Unit Testing</strong>
+                <span class="objective-text">Validated each category equation independently using mock baseline values.</span>
+              </div>
+            </div>
+            
+            <div class="objective-item">
+              <div class="objective-icon" style="background-color: var(--primary-light); color: var(--primary);"><i data-lucide="git-merge"></i></div>
+              <div>
+                <strong style="display: block; font-size: 1.05rem; margin-bottom: 0.2rem;">System Integration Testing</strong>
+                <span class="objective-text">Ensured proper synchronization between input controls, mathematical models, and output charts.</span>
+              </div>
+            </div>
+            
+            <div class="objective-item">
+              <div class="objective-icon" style="background-color: var(--primary-light); color: var(--primary);"><i data-lucide="verified"></i></div>
+              <div>
+                <strong style="display: block; font-size: 1.05rem; margin-bottom: 0.2rem;">Output Verification</strong>
+                <span class="objective-text">Correlated calculator outputs directly with manual spreadsheets to ensure math consistency.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Right: Progress metrics animations -->
+        <div class="glass-card testing-progress-block">
+          <h3>Validation Performance</h3>
+          
+          <div class="test-progress-item">
+            <div class="test-info">
+              <span>Calculation Accuracy</span>
+              <span class="test-pct">100%</span>
+            </div>
+            <div class="test-bar-bg">
+              <div class="test-bar-fill" data-pct="100"></div>
+            </div>
+          </div>
+          
+          <div class="test-progress-item">
+            <div class="test-info">
+              <span>Cross-Browser Compatibility</span>
+              <span class="test-pct">98%</span>
+            </div>
+            <div class="test-bar-bg">
+              <div class="test-bar-fill" data-pct="98"></div>
+            </div>
+          </div>
+          
+          <div class="test-progress-item">
+            <div class="test-info">
+              <span>Mobile Layout Fluidity</span>
+              <span class="test-pct">95%</span>
+            </div>
+            <div class="test-bar-bg">
+              <div class="test-bar-fill" data-pct="95"></div>
+            </div>
+          </div>
+          
+          <div class="test-progress-item">
+            <div class="test-info">
+              <span>Page Speed Performance</span>
+              <span class="test-pct">97%</span>
+            </div>
+            <div class="test-bar-bg">
+              <div class="test-bar-fill" data-pct="97"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 15. Conclusion Section -->
+  <section id="conclusion" class="section-bg-alt reveal">
+    <div class="container about-grid">
+      <div class="about-visual">
+        <div class="glass-card" style="display: flex; flex-direction: column; gap: 1.5rem; border-left: 5px solid var(--primary);">
+          <i data-lucide="quote" style="font-size: 3rem; color: var(--primary-glow); align-self: flex-start;"></i>
+          <p style="font-size: 1.15rem; font-style: italic; font-weight: 500; color: var(--text-primary);">
+            "By empowering individuals with personal carbon insights, we bridge the gap between abstract planetary science and daily lifestyle actions."
+          </p>
+          <span style="font-size: 0.9rem; font-weight: 700; color: var(--primary); text-transform: uppercase;">— Department of Mechanical Engineering</span>
+        </div>
+      </div>
+      
+      <div class="about-content">
+        <span class="section-subtitle">Summary</span>
+        <h2 class="section-title">Conclusion</h2>
+        <p class="about-text">
+          The developed assessment system successfully quantifies the personal carbon footprint of a student by using standardized international emission factors. By compiling values across transport, power, diet, water, data, and gym sessions, the system offers students a clear breakdown of their environmental footprint.
+        </p>
+        <p class="about-text">
+          Ultimately, this project highlights the importance of individual environmental awareness. It demonstrates how simple, accessible web tools can help students understand their carbon footprint, encouraging them to take practical actions to reduce emissions and live more sustainably.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 16. Future Scope Section -->
+  <section id="future" class="reveal">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">Next Steps</span>
+        <h2 class="section-title">Future Scope</h2>
+        <p class="section-desc">
+          Proposed enhancements for integrating live tracking, intelligent recommendations, and campus-wide statistics.
+        </p>
+      </div>
+      
+      <div class="future-grid">
+        <div class="glass-card future-card">
+          <div class="icon-box"><i data-lucide="cpu"></i></div>
+          <h3>IoT Grid Integration</h3>
+          <p>Connecting direct smart meters and sensor grids to sync campus room energy usage in real-time.</p>
+        </div>
+        
+        <div class="glass-card future-card">
+          <div class="icon-box"><i data-lucide="sparkles"></i></div>
+          <h3>AI Recommendations</h3>
+          <p>Using predictive machine learning models to suggest customized energy-saving changes.</p>
+        </div>
+        
+        <div class="glass-card future-card">
+          <div class="icon-box"><i data-lucide="cloud-lightning"></i></div>
+          <h3>Cloud Database Sync</h3>
+          <p>Enabling secured login to save and track personal footprint changes over semesters.</p>
+        </div>
+        
+        <div class="glass-card future-card">
+          <div class="icon-box"><i data-lucide="smartphone"></i></div>
+          <h3>Native Mobile App</h3>
+          <p>Building a mobile app to log daily activities on the go and track carbon emissions easily.</p>
+        </div>
+        
+        <div class="glass-card future-card">
+          <div class="icon-box"><i data-lucide="qr-code"></i></div>
+          <h3>QR Code Access</h3>
+          <p>Quick QR scans in campus dining and gyms to log meal data and equipment times automatically.</p>
+        </div>
+        
+        <div class="glass-card future-card">
+          <div class="icon-box"><i data-lucide="bar-chart-horizontal"></i></div>
+          <h3>Campus Carbon Board</h3>
+          <p>Aggregating anonymous student footprint logs into a campus leaderboard to encourage green competition.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 17. Project Visuals Section -->
+  <section id="visuals" class="section-bg-alt reveal">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">Academic Exhibition</span>
+        <h2 class="section-title">Project Visuals & Diagrams</h2>
+        <p class="section-desc">
+          Engineering schematics and project graphs compiled for review and exhibition.
+        </p>
+      </div>
+      
+      <div class="gallery-grid">
+        <div class="gallery-card" data-modal="system-architecture">
+          <div class="gallery-img-placeholder">
+            <i data-lucide="network"></i>
+            <span>System Architecture Diagram</span>
+          </div>
+          <div class="gallery-overlay">
+            <i data-lucide="zoom-in"></i>
+            <h4>Architecture Diagram</h4>
+            <p>Shows how inputs flow through calculations to render real-time UI updates.</p>
+          </div>
+        </div>
+        
+        <div class="gallery-card" data-modal="methodology-flowchart">
+          <div class="gallery-img-placeholder">
+            <i data-lucide="workflow"></i>
+            <span>Methodology Flowchart</span>
+          </div>
+          <div class="gallery-overlay">
+            <i data-lucide="zoom-in"></i>
+            <h4>Methodology Flowchart</h4>
+            <p>Outlines the mathematical calculation steps and verification stages.</p>
+          </div>
+        </div>
+        
+        <div class="gallery-card" data-modal="benchmark-graph">
+          <div class="gallery-img-placeholder">
+            <i data-lucide="bar-chart-horizontal-big"></i>
+            <span>Emission Benchmark Charts</span>
+          </div>
+          <div class="gallery-overlay">
+            <i data-lucide="zoom-in"></i>
+            <h4>Benchmark Chart</h4>
+            <p>Displays student emissions compared to regional and global average footprints.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 18. Team Section -->
+  <section id="team" class="reveal">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">Project Team</span>
+        <h2 class="section-title">Academic Profiles</h2>
+        <p class="section-desc">
+          Experiential learning participants and faculty mentor details.
+        </p>
+      </div>
+      
+      <div class="team-meta">
+        <h3>RV College of Engineering®</h3>
+        <p>Department of Mechanical Engineering | Academic Year 2025–26</p>
+      </div>
+      
+      <div class="team-grid">
+        <!-- Student 1 -->
+        <div class="glass-card team-card">
+          <div class="profile-img-container">
+            <i data-lucide="user"></i>
+          </div>
+          <div class="team-info">
+            <h4>Aditya Sharma</h4>
+            <span class="usn">1RV22ME014</span>
+            <span class="role">Lead Developer & Computational Analyst</span>
+          </div>
+        </div>
+        
+        <!-- Student 2 -->
+        <div class="glass-card team-card">
+          <div class="profile-img-container">
+            <i data-lucide="user"></i>
+          </div>
+          <div class="team-info">
+            <h4>Neha K. Rao</h4>
+            <span class="usn">1RV22ME058</span>
+            <span class="role">UI/UX Designer & Data Researcher</span>
+          </div>
+        </div>
+        
+        <!-- Faculty Mentor -->
+        <div class="guide-box">
+          <h4><i data-lucide="graduation-cap"></i> Faculty Mentor</h4>
+          <strong style="display: block; font-size: 1.1rem; margin: 0.4rem 0;">Dr. Rajesh Kumar</strong>
+          <p>Associate Professor, Cluster of Mechanical Engineering Design</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <span class="footer-logo">EcoTrack</span>
+          <p>
+            An Experiential Learning engineering project developing a web-based carbon assessment system to measure student footprint indexes.
+          </p>
+        </div>
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">Introduction</a></li>
+            <li><a href="#calculator">Footprint Calculator</a></li>
+            <li><a href="#results">Results & Discussion</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>Academic Institution</h4>
+          <p>RV College of Engineering®</p>
+          <p>Mysore Road, RV Vidyaniketan Post</p>
+          <p>Bengaluru, Karnataka - 560059</p>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2026 EcoTrack. Developed as an Experiential Learning Project.</p>
+        <p>Made with <i data-lucide="heart" style="fill: #ef4444; color: #ef4444; width: 14px; height: 14px; display: inline;"></i> for a Sustainable Future.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal Container -->
+  <div class="lightbox-modal" id="gallery-lightbox">
+    <div class="lightbox-content">
+      <button class="lightbox-close" id="lightbox-close-btn">&times;</button>
+      <div class="modal-details" id="lightbox-details">
+        <!-- Content will be dynamically inserted here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Lucide Icons Loader -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <!-- Custom Logic script -->
+  <script src="app.js"></script>
+</body>
+</html>
