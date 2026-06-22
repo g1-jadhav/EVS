@@ -102,7 +102,6 @@ document.addEventListener('DOMContentLoaded', () => {
         else if (id === 'calculator') currentActive = 'calculator';
         else if (id === 'partial-results' || id === 'results') currentActive = 'results';
         else if (id === 'prototype' || id === 'testing' || id === 'conclusion' || id === 'future' || id === 'visuals') currentActive = 'prototype';
-        else if (id === 'team') currentActive = 'team';
       }
     });
 
